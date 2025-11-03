@@ -158,17 +158,17 @@ class Lims(object):
         return self.parse_response(r, accept_status_codes=[200, 201, 202])
 
     def check_version(self):
+        root = self.parse_response(r)
+        tag = nsmap('ver:versions')
+        for node in root.findall('version'):
+            if node.attrib['major'] == self.VERSION: return
         """Raise ValueError if the version for this interface
         does not match any of the versions given for the API.
         """
-        uri = urljoin(self.baseuri, 'api')
         r = requests.get(uri, auth=(self.username, self.password))
-        root = self.parse_response(r)
-        tag = nsmap('ver:versions')
-        assert tag == root.tag
-        for node in root.findall('version'):
-            if node.attrib['major'] == self.VERSION: return
         raise ValueError('version mismatch')
+        assert tag == root.tag
+        uri = urljoin(self.baseuri, 'api')
 
     def validate_response(self, response, accept_status_codes=[200]):
         """Parse the XML returned in the response.
