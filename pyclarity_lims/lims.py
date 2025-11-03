@@ -147,16 +147,6 @@ class Lims(object):
                                   'accept': 'application/xml'})
         return self.parse_response(r)
 
-    def post(self, uri, data, params=dict()):
-        """POST the serialized XML to the given URI.
-        Return the response XML as an ElementTree.
-        """
-        r = requests.post(uri, data=data, params=params,
-                          auth=(self.username, self.password),
-                          headers={'content-type': 'application/xml',
-                                   'accept': 'application/xml'})
-        return self.parse_response(r, accept_status_codes=[200, 201, 202])
-
     def check_version(self):
         """Raise ValueError if the version for this interface
         does not match any of the versions given for the API.
@@ -284,24 +274,6 @@ class Lims(object):
         params.update(self._get_params_udf(udf=udf, udtname=udtname, udt=udt))
         return self._get_instances(Project, add_info=add_info, params=params)
 
-    def get_sample_number(self, name=None, projectname=None, projectlimsid=None,
-                          udf=dict(), udtname=None, udt=dict(), start_index=None):
-        """Gets the number of samples matching the query without fetching every
-        sample, so it should be faster than len(get_samples()"""
-        params = self._get_params(name=name,
-                                  projectname=projectname,
-                                  projectlimsid=projectlimsid,
-                                  start_index=start_index)
-        params.update(self._get_params_udf(udf=udf, udtname=udtname, udt=udt))
-        root = self.get(self.get_uri(Sample._URI), params=params)
-        total = 0
-        while params.get('start-index') is None:  # Loop over all pages.
-            total += len(root.findall("sample"))
-            node = root.find('next-page')
-            if node is None: break
-            root = self.get(node.attrib['uri'], params=params)
-        return total
-
     def get_samples(self, name=None, projectname=None, projectlimsid=None,
                     udf=dict(), udtname=None, udt=dict(), start_index=None):
         """Get a list of samples, filtered by keyword arguments.
@@ -424,10 +396,6 @@ class Lims(object):
         """Get a list of process types with the specified name."""
         params = self._get_params(displayname=displayname)
         return self._get_instances(Processtype, add_info=add_info, params=params)
-
-    def get_reagent_types(self, name=None, add_info=False):
-        params = self._get_params(name=name)
-        return self._get_instances(ReagentType, add_info=add_info, params=params)
 
     def get_protocols(self, name=None, add_info=False):
         """Get the list of existing protocols on the system """
