@@ -491,7 +491,6 @@ class Lims(object):
                     info_dict[subnode.tag] = subnode.text
                 additionnal_info_dicts.append(info_dict)
             node = root.find('next-page')
-            if node is None: break
             root = self.get(node.attrib['uri'], params=params)
         if add_info:
             return results, additionnal_info_dicts
