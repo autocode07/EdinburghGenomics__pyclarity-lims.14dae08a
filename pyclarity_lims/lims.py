@@ -44,7 +44,7 @@ if version_info[:2] < (2,7):
 TIMEOUT = 16
 
 
-class Lims(object):
+class Lims():
     "LIMS interface through which all entity instances are retrieved."
 
     VERSION = 'v2'
