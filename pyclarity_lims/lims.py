@@ -298,7 +298,6 @@ class Lims(object):
         while params.get('start-index') is None:  # Loop over all pages.
             total += len(root.findall("sample"))
             node = root.find('next-page')
-            if node is None: break
             root = self.get(node.attrib['uri'], params=params)
         return total
 
