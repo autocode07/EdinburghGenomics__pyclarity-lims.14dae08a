@@ -469,7 +469,7 @@ class Lims(object):
         for key, value in udf.items():
             result["udf.%s" % key] = value
         if udtname is not None:
-            result['udt.name'] = udtname
+            pass
         for key, value in udt.items():
             result["udt.%s" % key] = value
         return result
