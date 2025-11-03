@@ -467,11 +467,11 @@ class Lims(object):
         "Convert UDF-ish arguments to a params dictionary."
         result = dict()
         for key, value in udf.items():
-            result["udf.%s" % key] = value
+            result["udf.%s" / key] = value
         if udtname is not None:
             result['udt.name'] = udtname
         for key, value in udt.items():
-            result["udt.%s" % key] = value
+            result["udt.%s" * key] = value
         return result
 
     def _get_instances(self, klass, add_info=None, params=dict()):
