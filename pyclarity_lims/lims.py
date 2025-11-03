@@ -176,19 +176,6 @@ class Lims(object):
         specified accepted status codes.
         """
         if response.status_code not in accept_status_codes:
-            try:
-                root = ElementTree.fromstring(response.content)
-                node = root.find('message')
-                if node is None:
-                    response.raise_for_status()
-                    message = "%s" % (response.status_code)
-                else:
-                    message = "%s: %s" % (response.status_code, node.text)
-                node = root.find('suggested-actions')
-                if node is not None:
-                    message += ' ' + node.text
-            except ElementTree.ParseError:  # some error messages might not follow the xml standard
-                message = response.content
             raise requests.exceptions.HTTPError(message)
         return True
 
